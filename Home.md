@@ -1,5 +1,123 @@
 Welcome to the draft-enghardt-panrg-path-properties wiki!
 
+# Definitions in existing work
+
+## Routing Area
+
+### **Interdomain routing/BGP**
+- "A Unified Approach to Inter-Domain Routing" ([RFC 1322](https://tools.ietf.org/html/rfc1322))
+    - **Path**: domains (or confederations) traversed so far, sequence of routing domains, carried in a special path attribute (basically an AS path)
+- BGP-4 ([RFC 4271](https://tools.ietf.org/html/rfc4271))
+    - AS: set of routers under a single technical administration, using an IGP and common metrics to determine how to route packets within — or at least appears so to the outside
+    - **Path = AS_PATH**: information reported in Path Attribute field of an UPDATE message. sequence of AS path segments. each AS path segment is a triple (path segment type, path segment length, path segment value. value is AS number.)
+- Advertisement of Multiple Paths in BGP ([RFC 7911](https://tools.ietf.org/html/rfc7911))
+    - (RFC4271 allows advertising only one path for a particular prefix — here they introduce a Path Identifier which can be used to advertise multiple paths for the same address prefix without replacing, using ADD PATH)
+
+### Path Computation Element (PCE)
+
+- Path Computation Element (PCE) ([RFC 4655](https://tools.ietf.org/html/rfc4655))
+    - PCE: computes a network path or route based on network graph and apply computational constraints (defined in RFC 4655)
+    - (fundamental building block for traffic engineering in MPLS and GMPLS)
+    - (applicable in intra-domain, inter-domain, inter-layer)
+    - **domain**: collection of network elements within a common sphere of address management or path computation responsibility, can be IGP areas, ASes, multiple ASes within a Service provider network. may also exist as sub-domains of areas or ASes.
+    - explicit path: list of strict hops from start to destination
+    - strict/loose path: mix of strict and loose hops comprising at least one loose hop representing the destination, a hop may be an abstract node such as an AS
+    -  (strict and loose are never defined)
+    - → **Path**: sequence of hops that a packet may traverse (implicit)
+- Path Computation Element (PCE) Communication Protocol (PCEP) - ([RFC 5440](https://tools.ietf.org/html/rfc5440))
+    - Explicit path: list of strict hops where a hop may be an abstract node such as an AS
+
+### Segment Routing (SPRING) 
+- Segment Routing Architecture ([RFC 8402](https://tools.ietf.org/html/rfc8402))
+    - segment: an instruction a node executes on an incoming packet (e.g., forward packet according to shortest path to destination, forward through specific interface, deliver packet to given application)
+    - does not define path. but talks about "path computed using the routing algorithm", can be expressed as a single IGP segment or multiple
+
+### MPLS
+
+TODO
+
+
+## Transport Area
+
+### IPPM
+
+- Framework for IP Performance Metrics ([RFC 2330](https://tools.ietf.org/html/rfc2330))
+    - **Host**: computer capable of communicating using IP, includes routers
+    - **Router**: host which facilitates network-level communication between hosts by forwarding IP packets
+    - **Link**: link-level connection between two or more hosts
+    - **Path**: sequence of hosts - link - router - link - [router - link -]* - host. 
+    - **Subpath**: subsequence of a given path which is itself a path.
+    - Metrics: quantities related to performance and reliability of the Internet
+    - (also defines cloud, exchange, path digest, but those do not seem relevant to us??)
+    - (also defines how metrics can be measured, estimated, and composed)
+    - route metric: path from A to B at a given time
+    - (define propagation time and bandwidth based on bits, not on packets)
+    - (also defines standard-formed packet as a minimal IP packet)
+    - "Type-P": metric's value depends on the type of packet involved in the metric. e.g., "IP-type-P-connectivity" and/or "IP-port-HTTP-connectivity"
+- Advanced Unidirectional Route Assessment (AURA) ([draft-ietf-ippm-route](https://datatracker.ietf.org/doc/draft-ietf-ippm-route/))
+    - specifies new route metric (based on RFC2330) — "identify path taken by a packet or flow traversing the Internet between two hosts"
+    - Host Identity: unique address for host, e.g., globally routable IP address(es) of the same host
+    - (Discoverable and cooperating host)
+    - Hop: Host identity, optionally arrival and/or departure interface ID, RTT, arrival timestamp
+    - → this should be able to express as a path property later. or a set of properties.
+
+### Performance Implications of Link Characteristics (PILC)
+- "TCP Performance Implications of Network Path Asymmetry" ([RFC 3449](https://tools.ietf.org/html/rfc3449))
+    - implicitly defines a path
+    - normative ref to Path MTU Discovery, so maybe they use this definition? but it's RFC 1191 and this one does not have an explicit definition of a path either.
+- ([RFC 3481](https://tools.ietf.org/html/rfc3481)) (2.5G/3G networks) does the same
+
+### Multipath TCP
+- MPTCP ([RFC 6824](https://tools.ietf.org/html/rfc6824))
+    - **Path**: Sequence of links between sender and receiver, defined by a 4-tuple of src/dst addr/port
+    - **subflow**: flow of TCP segments over an individual path
+    - **host**: end host operating an MPTCP implementation
+
+### RSVP
+
+- RSVP ([RFC 2205](https://tools.ietf.org/html/rfc2205))
+    - implicitly defines a **path** via Figures. Perhaps a sequence of nodes.
+    - **Flow**: "session" = data flow with particular destination and transport-layer protocol. defined as dest-address, protocolID, dest-port (optional)
+- RSVP Proxy Approaches ([RFC 5945](https://tools.ietf.org/html/rfc5945))
+    - On-**path**: located on the data path of the actual flow of application data ... implicitly defines path, again.
+    - Flow: TODO
+
+
+## Internet Area
+
+- Path MTU Discovery for IP version 6 ([RFC 8201](https://tools.ietf.org/html/rfc8201)) (uses same terminology as IPv6 ([RFC 8200](https://tools.ietf.org/html/rfc8200)) but has more terms!)
+    - **node**: device that implements IPv6
+    - **router**: node that forwards IPv6 packets not explicitly addressed to itself
+    - **host**: node that is not a router
+    - upper layer: protocol layer immediately above IPv6
+    - **link**: communication facility or medium over which nodes can communicate at the link layer. can also be a tunnel
+    - interface: node's attachment to a link
+    - **packet**: IPv6 header plus payload. size less than or equal to Path MTU
+    - **path**: set of links traversed by a packet between source node and destination node
+    - **flow**: sequence of packets sent from a particular source to a particular (unicast or multicast) destination, for which the source requires special handling by intervening routers
+    - flow ID: combination of source address and non-zero flow label
+- Packetization Layer Path MTU Discovery ([RFC 4821](https://tools.ietf.org/html/rfc4821))
+    - **node**: device that implements IP (either v4 or v6)
+    - otherwise follows RFC 8201
+    - **Flow**: context in which MTU Discovery algorithms can be invoked. e.g. an instance of a packetization protocol, for example, one side of a TCP connection.
+    - packetization layer: Layer of network stack that segments data into packets
+
+## Others
+
+- IAB: Transport Protocol Path Signals ([RFC 8558](https://tools.ietf.org/html/rfc8558))
+    - no explicit definitions, but seems to be close to what we mean
+    - "**path** between two nodes setting up the transport connection"
+    - "on-**path** network elements"
+
+- Security Area: Delegated Path Validation and Delegated Path Discovery Protocol Requirements ([RFC 3379](https://tools.ietf.org/html/rfc3379)) — PKIX Working Group
+    - Certification Path: Chain of multiple certificates
+    - Here, Path appears to mean something completely unrelated to what we mean
+- Applications: XML Path Language ([RFC 5261](https://tools.ietf.org/html/rfc5261))
+    - Here, Path appears to mean something completely unrelated to what we mean
+- Applications: Session Initiation Protocol (SIP) Extension Header Field for Registering Non-Adjacent Contacts ([RFC 3327](https://tools.ietf.org/html/rfc3327))
+    - defines an extension header field named "Path"
+    - unclear if this is related to what we mean
+
 # References
 ## Access Technology
 
