@@ -27,6 +27,9 @@ Welcome to the draft-enghardt-panrg-path-properties wiki!
 - Path Computation Element (PCE) Communication Protocol (PCEP) - ([RFC 5440](https://tools.ietf.org/html/rfc5440))
     - Explicit path: list of strict hops where a hop may be an abstract node such as an AS
 
+TODO: Look at definition of Near disjointness
+
+
 ### Segment Routing (SPRING) 
 - Segment Routing Architecture ([RFC 8402](https://tools.ietf.org/html/rfc8402))
     - segment: an instruction a node executes on an incoming packet (e.g., forward packet according to shortest path to destination, forward through specific interface, deliver packet to given application)
@@ -34,8 +37,18 @@ Welcome to the draft-enghardt-panrg-path-properties wiki!
 
 ### MPLS
 
-TODO
+- RSVP ([RFC 2205](https://tools.ietf.org/html/rfc2205))
+    - implicitly defines a **path** via Figures. Perhaps a sequence of nodes.
+    - **Flow**: "session" = data flow with particular destination and transport-layer protocol. defined as dest-address, protocolID, dest-port (optional)
+- RSVP Proxy Approaches ([RFC 5945](https://tools.ietf.org/html/rfc5945))
+    - On-**path**: located on the data path of the actual flow of application data ... implicitly defines path, again.
+    - Flow: TODO
+- RSVP-TE: Extensions to RSVP for LSP Tunnels ([RFC 3209](https://tools.ietf.org/html/rfc3209)
+    - EXPLICIT_ROUTE object (ERO): TODO
+- Label Switched Path (LSP) Attribute in the Explicit Route Object (ERO) ([RFC 7570](https://tools.ietf.org/html/rfc7570)): TODO
 
+### Service Function Chaining (SFC)
+-  Service Function Chaining (SFC) Architecture ([RFC 7665](https://tools.ietf.org/html/rfc7665)): TODO
 
 ## Transport Area
 
@@ -61,6 +74,9 @@ TODO
     - Hop: Host identity, optionally arrival and/or departure interface ID, RTT, arrival timestamp
     - → this should be able to express as a path property later. or a set of properties.
 
+TODO: Find all Path properties that are essentially IPPM metrics and reference them
+
+
 ### Performance Implications of Link Characteristics (PILC)
 - "TCP Performance Implications of Network Path Asymmetry" ([RFC 3449](https://tools.ietf.org/html/rfc3449))
     - implicitly defines a path
@@ -73,14 +89,6 @@ TODO
     - **subflow**: flow of TCP segments over an individual path
     - **host**: end host operating an MPTCP implementation
 
-### RSVP
-
-- RSVP ([RFC 2205](https://tools.ietf.org/html/rfc2205))
-    - implicitly defines a **path** via Figures. Perhaps a sequence of nodes.
-    - **Flow**: "session" = data flow with particular destination and transport-layer protocol. defined as dest-address, protocolID, dest-port (optional)
-- RSVP Proxy Approaches ([RFC 5945](https://tools.ietf.org/html/rfc5945))
-    - On-**path**: located on the data path of the actual flow of application data ... implicitly defines path, again.
-    - Flow: TODO
 
 
 ## Internet Area
@@ -103,6 +111,9 @@ TODO
     - packetization layer: Layer of network stack that segments data into packets
 
 ## Others
+
+- Requirements for Internet Hosts -- Communication Layers ([RFC 1122](https://tools.ietf.org/html/rfc1122))
+    - **Host**: ultimate consumer of communication services.  A host generally executes application programs on behalf of user(s), employing network and/or Internet communication services in support of this function.
 
 - IAB: Transport Protocol Path Signals ([RFC 8558](https://tools.ietf.org/html/rfc8558))
     - no explicit definitions, but seems to be close to what we mean
