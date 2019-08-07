@@ -43,12 +43,19 @@ TODO: Look at definition of Near disjointness
 - RSVP Proxy Approaches ([RFC 5945](https://tools.ietf.org/html/rfc5945))
     - On-**path**: located on the data path of the actual flow of application data ... implicitly defines path, again.
     - Flow: TODO
-- RSVP-TE: Extensions to RSVP for LSP Tunnels ([RFC 3209](https://tools.ietf.org/html/rfc3209)
-    - EXPLICIT_ROUTE object (ERO): TODO
-- Label Switched Path (LSP) Attribute in the Explicit Route Object (ERO) ([RFC 7570](https://tools.ietf.org/html/rfc7570)): TODO
+- RSVP-TE: Extensions to RSVP for LSP Tunnels ([RFC 3209](https://tools.ietf.org/html/rfc3209))
+    - EXPLICIT_ROUTE object (ERO): "An explicit route is a particular **path** in the network topology. Typically, the explicit route is determined by a **node**, with the intent of directing traffic along that path."
+    - "An explicit route is described as a list of **groups of nodes** along the explicit route.  In addition to the ability to identify specific nodes along the path, an explicit route can identify a group of nodes that must be traversed along the path."
+    - ERO subobject content can essentially be an IPv4 prefix, an IPv6 prefix, or an AS number.
+    - strict subobject: "The path between a strict node and its preceding node MUST include only network nodes from the strict node and its preceding abstract node."
+    - loose subobject: "The path between a loose node and its preceding node MAY include other network nodes that are not part of the strict node or its preceding abstract node."
+- Label Switched Path (LSP) Attribute in the Explicit Route Object (ERO) ([RFC 7570](https://tools.ietf.org/html/rfc7570)): Adds generic attributes to EROs
 
 ### Service Function Chaining (SFC)
--  Service Function Chaining (SFC) Architecture ([RFC 7665](https://tools.ietf.org/html/rfc7665)): TODO
+-  Service Function Chaining (SFC) Architecture ([RFC 7665](https://tools.ietf.org/html/rfc7665)):
+    - Service Function (SF): "A function that is responsible for specific treatment of received packets. A Service Function can act at various layers of a protocol stack (e.g., at the network layer or other OSI layers).  As a logical component, a service function can be realized as a virtual element or be embedded in a physical network element.  One or more Service Functions can be embedded in the same network element.  Multiple occurrences of the service function can exist in the same administrative domain."
+    - Service Function Chain (SFC): "A service function chain defines an ordered set of abstract service functions and ordering constraints that must be applied to packets and/or frames and/or flows selected as a result of classification.  An example of an abstract service function is "a firewall".  The implied order may not be a linear progression as the architecture allows for SFCs that copy to more than one branch, and also allows for cases where there is flexibility in the order in which service functions need to be applied.  The term "service chain" is often used as shorthand for service function chain."
+    - Service Function Path (SFP): "The service function path is a constrained specification of where packets assigned to a certain service function path must go.  While it may be so constrained as to identify the exact locations, it can also be less specific.  The SFP provides a level of indirection between the fully abstract notion of service chain as a sequence of abstract service functions to be delivered, and the fully specified notion of exactly which SFF/SFs the packet will visit when it actually traverses the network.  By allowing the control components to specify this level of indirection, the operator may control the degree of SFF/SF selection authority that is delegated to the network."
 
 ## Transport Area
 
