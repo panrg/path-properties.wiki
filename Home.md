@@ -24,10 +24,11 @@ Welcome to the draft-enghardt-panrg-path-properties wiki!
     - strict/loose path: mix of strict and loose hops comprising at least one loose hop representing the destination, a hop may be an abstract node such as an AS
     -  (strict and loose are never defined)
     - → **Path**: sequence of hops that a packet may traverse (implicit)
+    - "The path computation request may include a significant set of requirements, including the following: […] the number of disjoint paths required and whether near-disjoint paths are acceptable" -- but what is near-disjoint is never defined
 - Path Computation Element (PCE) Communication Protocol (PCEP) - ([RFC 5440](https://tools.ietf.org/html/rfc5440))
     - Explicit path: list of strict hops where a hop may be an abstract node such as an AS
-
-TODO: Look at definition of Near disjointness
+- Analysis of Inter-Domain Label Switched Path (LSP) Recovery ([RFC 5298](https://tools.ietf.org/html/rfc5298))
+    - Diversity: See [RFC4726](https://tools.ietf.org/html/rfc4726).  Diversity means the relationship of multiple LSPs, where those LSPs do not share some specific type of resource (e.g., link, node, or shared risk link group (SRLG)). Diversity is also referred to as **disjointness**.
 
 
 ### Segment Routing (SPRING) 
