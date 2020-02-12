@@ -111,6 +111,14 @@ TODO: Find all Path properties that are essentially IPPM metrics and reference t
     - Abstract network elements (ANEs): basically **path elements**
     - Path vector: array of ANEs traversed from source to destination: basically a **path**
     - Properties of abstract ANEs: basically **path properties**. E.g., maximum reserved bandwidth, persistent entities that are contained by an ANE
+- ALTO Performance Cost Metrics ([draft-ietf-alto-performance-metrics](https://datatracker.ietf.org/doc/draft-ietf-alto-performance-metrics/))
+    - Defines ALTO cost metrics that are not routing costs, but related to network performance on a path
+    - Metrics defined: One Way Delay, RoundTrip Time, Packet Delay Variation, Hop Count, Packet Loss, Throughput, Link Maximum Reservable Bandwidth, Link Residue Bandwidth
+- Unified Properties for the ALTO Protocol ([draft-ietf-alto-unified-props-new](https://datatracker.ietf.org/doc/draft-ietf-alto-unified-props-new/))
+    - generalizes "endpoint properties" of RFC 7285 to generic entities to which properties can apply
+    - ALTO entity: generic entity, can be a PID, a network element, a cell in a cellular network, an abstracted network element as defined in Path Vector extension, or a TCP/IP network flow that has a server defined identifier consisting of the defining TCP/IP 5-Tuple
+    - Entity property: similar to endpoint property. Note that objects may be both entities and properties.
+    - Entity domain: a set of entities of same type, defines identity semantics and format, e.g., "ipv4", "pid"
 
 ## Internet Area
 
