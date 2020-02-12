@@ -100,7 +100,7 @@ TODO: Find all Path properties that are essentially IPPM metrics and reference t
 ### Application-Layer Traffic Optimization (ALTO)
 - ALTO protocol ([RFC 7285](https://tools.ietf.org/html/rfc7285))
     - Protocol to publish information about network topology and costs of sending packets
-    - Endpoint which want to access a resource, e.g., a file, can choose between different endpoints based on this information
+    - Endpoint which wants to access a resource, e.g., a file, can choose between different endpoints based on this information
     - Information:
         - Network map: endpoints denoted by addresses; grouping of network endpoints (which are close to each other) as Provider-Defined Identifier (PID), which can be a subnet, a POP, a metropolitan area, an AS, etc
         - Cost map: defined pairwise between source/destination network locations (PIDs), e.g., routing costs
