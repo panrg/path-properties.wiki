@@ -1,4 +1,4 @@
-Welcome to the draft-enghardt-panrg-path-properties wiki!
+This wiki lists existing IETF/IRTF work that defines paths, path elements, path properties, or other terms used in the Path Properties draft.
 
 # Definitions in existing work
 
@@ -97,7 +97,20 @@ TODO: Find all Path properties that are essentially IPPM metrics and reference t
     - **subflow**: flow of TCP segments over an individual path
     - **host**: end host operating an MPTCP implementation
 
-
+### Application-Layer Traffic Optimization (ALTO)
+- ALTO protocol ([RFC 7285](https://tools.ietf.org/html/rfc7285))
+    - Protocol to publish information about network topology and costs of sending packets
+    - Endpoint which want to access a resource, e.g., a file, can choose between different endpoints based on this information
+    - Information:
+        - Network map: endpoints denoted by addresses; grouping of network endpoints (which are close to each other) as Provider-Defined Identifier (PID), which can be a subnet, a POP, a metropolitan area, an AS, etc
+        - Cost map: defined pairwise between source/destination network locations (PIDs), e.g., routing costs
+        - Endpoint properties: defined with types and values, e.g., the PID
+        - (endpoint costs)
+    - **Path**: Implicitly defined as source-destination endpoint pair, to which a path cost applies
+- ALTO Extension: Path Vector ([draft-ietf-alto-path-vector](https://datatracker.ietf.org/doc/draft-ietf-alto-path-vector/))
+    - Abstract network elements (ANEs): basically **path elements**
+    - Path vector: array of ANEs traversed from source to destination: basically a **path**
+    - Properties of abstract ANEs: basically **path properties**. E.g., maximum reserved bandwidth, persistent entities that are contained by an ANE
 
 ## Internet Area
 
